@@ -1,0 +1,133 @@
+:root {
+  /* Three colours only. Softer shades are the same lime or pink, partly see-through. */
+  --black: #000000;
+  --lime: #b4ff1a;
+  --pink: #ff5fae;
+  --quiet: color-mix(in srgb, var(--lime) 80%, var(--black));
+  --edge: color-mix(in srgb, var(--lime) 35%, var(--black));
+  color-scheme: dark;
+  scrollbar-color: var(--edge) var(--black);
+  --control: Bahnschrift, "Segoe UI Variable Text", "Segoe UI", sans-serif;
+  --reading: "Segoe UI Variable Text", "Segoe UI", sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+
+body {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px 16px 10px;
+  background: var(--black);
+  color: var(--lime);
+  font: 15px/1.5 var(--reading);
+}
+
+button { font: inherit; color: inherit; border: 0; cursor: pointer; }
+button:disabled { cursor: default; opacity: 0.5; }
+:focus-visible { outline: 3px solid var(--pink); outline-offset: 2px; }
+
+/* Status, time and the one main button */
+header { display: flex; align-items: center; gap: 12px; font-family: var(--control); }
+#status { display: flex; align-items: center; gap: 8px; }
+#dot { width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--quiet); }
+.recording #dot { background: var(--pink); border-color: var(--pink); }
+.recording #phase { color: var(--pink); font-weight: 600; }
+#clock { font-size: 22px; font-variant-numeric: tabular-nums; }
+#fresh { margin-left: auto; width: 40px; height: 40px; padding: 9px; border-radius: 6px; background: none; }
+#fresh:not(:disabled):hover { background: var(--edge); }
+#fresh svg { display: block; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+#main-button {
+  padding: 10px 18px;
+  border-radius: 6px;
+  background: var(--lime);
+  color: var(--black);
+  font-size: 16px;
+}
+.recording #main-button { background: var(--pink); }
+
+/* Each switch is also the sound meter for its source */
+.sources { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.source {
+  --tone: var(--lime);
+  --level: 0;
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  gap: 2px;
+  padding: 12px 14px 44px;
+  text-align: left;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--tone);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tone) 35%, var(--black));
+}
+#mic { --tone: var(--pink); }
+.source > * { position: relative; }
+.name { font: 600 17px/1.3 var(--control); }
+.about { font-size: 13px; line-height: 1.35; color: color-mix(in srgb, var(--tone) 80%, var(--black)); }
+.source[aria-checked="true"] { box-shadow: inset 0 0 0 2px var(--tone); }
+.source .meter {
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--tone) 32%, var(--black));
+  transform: scaleX(var(--level));
+  transform-origin: left;
+  transition: transform 110ms linear;
+}
+.knob {
+  position: absolute !important;
+  left: 14px;
+  bottom: 12px;
+  width: 42px;
+  height: 22px;
+  border-radius: 11px;
+  background: color-mix(in srgb, var(--tone) 45%, var(--black));
+}
+.knob::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--black);
+  transition: transform 120ms;
+}
+.source[aria-checked="true"] .knob { background: var(--tone); }
+.source[aria-checked="true"] .knob::after { transform: translateX(20px); }
+
+#note { font-size: 13px; line-height: 1.4; }
+#note.bad { color: var(--pink); }
+
+/* Transcript */
+main {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 16px;
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+}
+#empty { display: grid; gap: 10px; max-width: 34ch; color: var(--quiet); }
+ol { list-style: none; padding: 0; }
+li { display: grid; grid-template-columns: 58px 1fr; padding: 2px 0; user-select: text; color: var(--tone); }
+li time { color: color-mix(in srgb, var(--tone) 80%, var(--black)); font: 14px/1.65 var(--control); font-variant-numeric: tabular-nums; }
+li.sound { --tone: var(--lime); }
+li.mic { --tone: var(--pink); }
+li.first { padding-top: 12px; }
+li.first::before {
+  content: attr(data-name);
+  grid-column: 2;
+  font: 600 14px/1.5 var(--control);
+}
+#lines li.first:first-child { padding-top: 0; }
+#partial li { color: color-mix(in srgb, var(--tone) 80%, var(--black)); }
+
+footer { display: flex; align-items: center; gap: 12px; font-size: 12.5px; color: var(--quiet); }
+#folder { margin-left: auto; padding: 4px 0; background: none; text-decoration: underline; white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
