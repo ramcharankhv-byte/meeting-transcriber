@@ -117,6 +117,8 @@ One process, four threads: two capture, one engine, one for the window and savin
 - Unfinished lines go only to the window. Finished lines are added to the file immediately, so a
   crash loses at most the current line.
 - Audio stays in memory and is never written to disk.
+- The window app saves to `Meeting Transcriber` in the home folder, not Documents, which OneDrive
+  often uploads. The terminal app saves to `transcripts` in the current folder.
 
 ### Accuracy without more CPU
 - **Key terms:** Moonshine can favour a list of names and jargon. Let users add their own.
