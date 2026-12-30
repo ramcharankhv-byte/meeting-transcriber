@@ -1,0 +1,8 @@
+/target
+/vendor
+/models
+/testdata
+/results
+/transcripts
+/app/gen
+__pycache__/
