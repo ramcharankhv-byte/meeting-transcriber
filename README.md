@@ -29,7 +29,7 @@ The speech model is included, so the app works without internet from then on.
 |---|---|
 | **↻ Start fresh** | Clears the page and begins a new file. Earlier files are kept. |
 | **Close the window while recording** | Recording continues. A pink dot marks the icon near the clock; click it to reopen. |
-| **Where files are saved** | `Documents\Meeting Transcriber` |
+| **Where files are saved** | `C:\Users\<your name>\Meeting Transcriber` |
 
 ## Good to know
 
@@ -44,7 +44,8 @@ The speech model is included, so the app works without internet from then on.
 
 ## Privacy
 
-Audio is turned into text in memory and never saved. The text is saved only on your computer. The app
+Audio is turned into text in memory and never saved. The text is saved only on your computer, outside
+Documents, because OneDrive often uploads that folder. The app
 has no code that sends anything anywhere. Its window is drawn by WebView2, which is part of Windows and
 follows your Windows privacy settings. The installer contacts Microsoft only if your computer is
 missing WebView2.
@@ -59,7 +60,7 @@ missing WebView2.
 | Anything else | [Open an issue](https://github.com/ramcharankhv-byte/meeting-transcriber/issues) and say what happened. Do not paste private transcripts. |
 
 To remove the app: Windows Settings, Apps, Installed apps, Meeting Transcriber, Uninstall.
-Your transcripts stay in Documents.
+Your transcripts are kept.
 
 ## Build it yourself
 
