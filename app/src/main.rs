@@ -79,10 +79,11 @@ fn home() -> Result<PathBuf, String> {
     found.map(PathBuf::from).ok_or("The models folder is missing. It belongs next to the app.".into())
 }
 
-// Returns where transcripts are saved: "Meeting Transcriber" in the user's Documents.
+// Returns where transcripts are saved: "Meeting Transcriber" in the user's home folder.
+// Not in Documents: OneDrive often uploads that folder, and transcripts must stay on this computer.
 fn transcripts(app: &AppHandle) -> Result<PathBuf, String> {
-    let documents = app.path().document_dir();
-    documents.map(|dir| dir.join("Meeting Transcriber")).map_err(|e| e.to_string())
+    let home = app.path().home_dir();
+    home.map(|dir| dir.join("Meeting Transcriber")).map_err(|e| e.to_string())
 }
 
 /// Returns the current state, for a page that has just opened.
